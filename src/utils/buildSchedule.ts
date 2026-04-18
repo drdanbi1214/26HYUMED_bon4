@@ -24,7 +24,7 @@ export function buildSearchResult(
   let sCount = 0;
   let gCount = 0;
 
-  for (let w = 1; w <= 36; w++) {
+  for (let w = 1; w <= 18; w++) {
     const assigns: Assignment[] = [];
     RAW_DATA.forEach(row => {
       if (isIn(row[w] || "", g, n)) {
@@ -69,7 +69,7 @@ export function resolveSearchQuery(query: string): ResolveResult {
   const v = query.trim();
   if (!v) return { ok: false, notFound: true };
 
-  const cm = v.toUpperCase().match(/^([A-I])(\d)$/);
+  const cm = v.toUpperCase().match(/^([A-N])(\d+)$/);
   if (cm && MEMBERS[cm[1]]?.[+cm[2]]) {
     return { ok: true, g: cm[1], n: +cm[2] };
   }

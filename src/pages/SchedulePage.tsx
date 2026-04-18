@@ -28,7 +28,7 @@ export const SchedulePage: React.FC<SchedulePageProps> = ({ isDark, onToggleDark
 
   const res = useMemo(() => {
     if (!id) return null;
-    const m = id.toUpperCase().match(/^([A-I])(\d)$/);
+    const m = id.toUpperCase().match(/^([A-N])(\d+)$/);
     if (!m) return null;
     return buildSearchResult(m[1], +m[2], stateName);
   }, [id, stateName]);
@@ -59,7 +59,7 @@ export const SchedulePage: React.FC<SchedulePageProps> = ({ isDark, onToggleDark
   return (
     <>
       <Header
-        title="📋 2026 본3 실습"
+        title="📋 2026 본4 실습"
         isDark={isDark}
         onToggleDark={onToggleDark}
         onBack={() => navigate("/")}

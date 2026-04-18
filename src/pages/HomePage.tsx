@@ -57,7 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({ isDark, onToggleDark }) => {
 
   return (
     <>
-      <Header title="📋 2026 본3 실습" isDark={isDark} onToggleDark={onToggleDark} />
+      <Header title="📋 2026 본4 실습" isDark={isDark} onToggleDark={onToggleDark} />
 
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500 pb-10">
         {/* 검색 영역 */}
@@ -100,15 +100,15 @@ export const HomePage: React.FC<HomePageProps> = ({ isDark, onToggleDark }) => {
         {/* D-Day 카드 */}
         <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900/50 dark:to-indigo-950/20 border border-blue-100 dark:border-blue-900/30 rounded-3xl p-6 flex justify-between items-center shadow-sm">
           <div>
-            <div className="text-xs font-bold text-slate-400 uppercase mb-1">Summer Break</div>
+            <div className="text-xs font-bold text-slate-400 uppercase mb-1">Practice End</div>
             <div className="text-3xl font-black text-blue-600 dark:text-blue-400">
-              {cw === "summer" ? "방학중! 🏝️" : `D-${dd}`}
+              {`D-${dd}`}
             </div>
           </div>
           <div className="text-right">
             <div className="text-xs font-bold text-slate-400 uppercase mb-1">Current Week</div>
             <div className="text-xl font-black text-slate-700 dark:text-slate-200">
-              {cw === "summer" ? "Summer" : cw === null ? "실습 예정" : `${cw}주차`}
+              {cw === null ? "실습 예정" : `${cw}주차`}
             </div>
           </div>
         </div>

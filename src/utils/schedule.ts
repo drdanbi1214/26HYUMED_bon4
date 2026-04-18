@@ -16,7 +16,7 @@ export function parse(code: string): ParsedPart[] {
   if (code === "3 C234") return [{ g: "C", ns: [2, 3, 4] }];
   const r: ParsedPart[] = [];
   for (const p of code.trim().split(/\s+/)) {
-    const m = p.match(/^([A-I])(.+)$/);
+    const m = p.match(/^([A-N])(.+)$/);
     if (!m) continue;
     const g = m[1];
     const np = m[2];
