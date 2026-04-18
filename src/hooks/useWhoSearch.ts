@@ -12,7 +12,7 @@ export function useWhoResults(selectedDept: string | null): WhoWeek[] | null {
   return useMemo(() => {
     if (!selectedDept) return null;
     const weeks: WhoWeek[] = [];
-    for (let w = 1; w <= 36; w++) {
+    for (let w = 1; w <= 18; w++) {
       const peopleInWeek: string[] = [];
       RAW_DATA.forEach(row => {
         if (db(row[0]) !== selectedDept) return;

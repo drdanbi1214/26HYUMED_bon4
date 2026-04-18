@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Icon } from "@/components/ui/Icon";
 import { useAllDepts, useWhoResults } from "@/hooks/useWhoSearch";
-import { curWeek } from "@/utils/date";
+import { curWeek, weekDates, fmtD } from "@/utils/date";
 
 interface WhoPageProps {
   isDark: boolean;
@@ -81,8 +81,9 @@ export const WhoPage: React.FC<WhoPageProps> = ({ isDark, onToggleDark }) => {
               <p className="text-blue-100 text-sm">주차별 실습 인원 명단입니다.</p>
             </div>
             <div className="space-y-3">
-              {results.map(r => {
+              {results.filter(r => r.people.length > 0).map(r => {
                 const isCur = r.w === cw;
+                const { s, e } = weekDates(r.w);
                 return (
                   <div
                     key={r.w}
@@ -95,6 +96,9 @@ export const WhoPage: React.FC<WhoPageProps> = ({ isDark, onToggleDark }) => {
                     <div className="flex justify-between items-center mb-3">
                       <span className={`text-sm font-black ${isCur ? "text-blue-600 dark:text-blue-400" : "text-slate-800 dark:text-slate-100"}`}>
                         {r.w}주차
+                        <span className="ml-1.5 text-[11px] font-medium text-slate-400">
+                          ({fmtD(s)}~{fmtD(e)})
+                        </span>
                       </span>
                       {isCur && (
                         <span className="text-[10px] font-black bg-blue-500 text-white px-2 py-0.5 rounded-full animate-pulse">
@@ -103,22 +107,18 @@ export const WhoPage: React.FC<WhoPageProps> = ({ isDark, onToggleDark }) => {
                       )}
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {r.people.length > 0 ? (
-                        r.people.map((name, pIdx) => (
-                          <span
-                            key={pIdx}
-                            className={`text-[11px] px-2.5 py-1 rounded-lg border font-medium ${
-                              isCur
-                                ? "bg-blue-500/10 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300"
-                                : "bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-400"
-                            }`}
-                          >
-                            {name}
-                          </span>
-                        ))
-                      ) : (
-                        <span className="text-[11px] text-slate-400 italic">실습 인원 없음</span>
-                      )}
+                      {r.people.map((name, pIdx) => (
+                        <span
+                          key={pIdx}
+                          className={`text-[11px] px-2.5 py-1 rounded-lg border font-medium ${
+                            isCur
+                              ? "bg-blue-500/10 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300"
+                              : "bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-400"
+                          }`}
+                        >
+                          {name}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 );
